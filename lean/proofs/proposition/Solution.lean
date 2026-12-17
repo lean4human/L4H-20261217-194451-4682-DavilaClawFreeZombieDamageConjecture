@@ -16,8 +16,6 @@ arXiv:2607.16382v1, §7, Conjecture 22.
 
 open DavilaClawFreeTarget
 
-section
-
 variable {V : Type*}
 
 @[simp] private theorem mem_damaged [Fintype V] {P : PursuitRule V} {G : SimpleGraph V}
@@ -35,9 +33,7 @@ private theorem canBound_of_damageNumber_le [Fintype V] [Nonempty V] (G : Simple
   obtain ⟨C, hC⟩ := Nat.find_spec existsBound
   exact ⟨C, fun R => (hC R).trans h⟩
 
-variable {G : SimpleGraph V}
-
-private theorem play_succ_of_survives {P : PursuitRule V} {C : CopStrategy P}
+private theorem play_succ_of_survives {G : SimpleGraph V} {P : PursuitRule V} {C : CopStrategy P}
     {R : RobberStrategy G} {n : ℕ} {p : Position V} {past : List (Position V)}
     (hs : play C R n = some (p, past)) (hc : (C.turn past p).val ≠ p.robber) :
     play C R (n + 1) =
@@ -45,8 +41,6 @@ private theorem play_succ_of_survives {P : PursuitRule V} {C : CopStrategy P}
   classical
   rw [play, hs]
   simp [hc]
-
-end
 
 private abbrev Vertex := Fin 15
 
@@ -100,8 +94,6 @@ private theorem graph_clawFree : ClawFree graph := by
   · exact (hac (ha.trans hc.symm)).elim
   · exact (hab (ha.trans hb.symm)).elim
   · exact (hab (ha.trans hb.symm)).elim
-
-section Ordinary
 
 private def stationaryCop : CopStrategy (ordinary graph) where
   start := 0
@@ -180,10 +172,6 @@ private theorem ordinary_at_most_three : dmg graph ≤ 3 := by
   unfold dmg damageNumber
   exact Nat.find_min' _ hbound
 
-end Ordinary
-
-section Zombie
-
 private theorem cycle_step : ∀ c : Vertex, graph.Adj c (c + 1) := by decide
 
 private theorem midpoint : ∀ c : Vertex,
@@ -256,8 +244,6 @@ private theorem zombie_eq_fifteen : zdmg graph graph_connected = 15 := by
   have hlo := hC runningRobber
   rw [zombie_damages_all C, Finset.card_univ] at hlo
   exact le_antisymm hle hlo
-
-end Zombie
 
 /-- The witness has zombie damage fifteen and ordinary damage at most three. -/
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
