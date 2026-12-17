@@ -2,7 +2,7 @@
 import Target
 
 /-!
-# Davila Conjecture 22
+Davila Conjecture 22
 
 This proof is adapted from Apache-2.0 Lean source at commit
 `f756fd7a6fd9869b09ad875b9114a42b6a8d663d`.
