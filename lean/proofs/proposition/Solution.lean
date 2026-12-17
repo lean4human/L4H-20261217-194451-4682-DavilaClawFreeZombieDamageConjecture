@@ -174,7 +174,7 @@ private theorem ordinary_at_most_three : dmg graph ≤ 3 := by
 
 private theorem cycle_step : ∀ c : Vertex, graph.Adj c (c + 1) := by decide
 
-private theorem midpoint : ∀ c : Vertex,
+private theorem davilaForcedMidpoint : ∀ c : Vertex,
     c ≠ c + 2 ∧ ¬ graph.Adj c (c + 2) ∧ graph.Adj (c + 1) (c + 2) ∧
       ∀ d, graph.Adj c d → graph.Adj d (c + 2) → d = c + 1 := by
   intro c
@@ -182,7 +182,7 @@ private theorem midpoint : ∀ c : Vertex,
 
 private theorem forced_step {c d : Vertex} (h : (zombie graph graph_connected).legal c (c + 2) d) :
     d = c + 1 := by
-  obtain ⟨hne, hnonadj, hmid, hunique⟩ := midpoint c
+  obtain ⟨hne, hnonadj, hmid, hunique⟩ := davilaForcedMidpoint c
   have hd2 : graph.dist c (c + 2) = 2 := by
     have hlow := graph_connected.one_lt_dist_of_ne_of_not_adj hne hnonadj
     have hu := graph.dist_le (.cons (cycle_step c) (.cons hmid .nil))
@@ -218,7 +218,7 @@ private theorem zombie_play (C : CopStrategy (zombie graph graph_connected)) (n 
     let c := advance C.start n
     let p : Position Vertex := ⟨c, c + 2⟩
     have hd : (C.turn past p).val = c + 1 := forced_step (C.turn past p).property
-    have hne : c + 1 ≠ c + 2 := graph.ne_of_adj (midpoint c).2.2.1
+    have hne : c + 1 ≠ c + 2 := graph.ne_of_adj (davilaForcedMidpoint c).2.2.1
     have hs := play_succ_of_survives hp (hd.trans_ne hne)
     refine ⟨p :: past, ?_⟩
     change play C runningRobber (n + 1) = some (⟨c + 1, c + 1 + 2⟩, p :: past)
