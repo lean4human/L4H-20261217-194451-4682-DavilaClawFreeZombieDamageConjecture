@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-194451-4682-DavilaClawFreeZombieDamageConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "906a673cd6e8d3d32ae9adc8e5fa195680c7d87d06df2875b8ea32d8f0b8fdf5",
+      "source": {
+        "revision": "25b750d8e2a226c543128fe8d5c41b0cb44336f5",
+        "path": "README.md",
+        "sha256": "2edbb270bcc2cc5455f04c1012b271992809918a5981e6cb8bc70bdbfc73328b",
+        "authors": [
+          "Randy Davila"
+        ],
+        "locator": "Section 7, Conjecture 22, page 13",
+        "prior_credit": "Davila attributes the conjecture to Theo-Conjecture. Gerald Chen gives a written refutation. The pinned Trureturing development gives a separate Lean refutation."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite, nonempty, connected, claw-free simple graph $G$, Davila conjectured\n$$\n\\operatorname{zdmg}(G)\\le 4\\,\\operatorname{dmg}(G).\n$$\nHere $\\operatorname{dmg}(G)$ is the ordinary one-cop damage number and $\\operatorname{zdmg}(G)$ is the one-zombie damage number.",
+          "title": "Davila’s claw-free zombie damage conjecture",
+          "value": "Record the exact bound for finite connected claw-free graphs. Chen disproved the bound with a nine-vertex graph, and Trureturing formalized a separate counterexample."
+        },
+        "zh": {
+          "statement": "达维拉猜想，对每一个有限、非空、连通的无爪简单图 $G$，都有\n$$\n\\operatorname{zdmg}(G)\\le 4\\,\\operatorname{dmg}(G).\n$$\n其中，$\\operatorname{dmg}(G)$ 是普通单警察损伤数，$\\operatorname{zdmg}(G)$ 是单僵尸损伤数。",
+          "title": "达维拉的无爪图僵尸损伤数猜想",
+          "value": "记录有限连通无爪图上的四倍损伤上界。Gerald Chen 给出了九顶点反例，Trureturing 另行形式化了一个反例。"
+        }
+      }
+    }
+  }
 }
