@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "906a673cd6e8d3d32ae9adc8e5fa195680c7d87d06df2875b8ea32d8f0b8fdf5",
-      "source": {
-        "revision": "25b750d8e2a226c543128fe8d5c41b0cb44336f5",
-        "path": "README.md",
-        "sha256": "2edbb270bcc2cc5455f04c1012b271992809918a5981e6cb8bc70bdbfc73328b",
-        "authors": [
-          "Randy Davila"
-        ],
-        "locator": "Section 7, Conjecture 22, page 13",
-        "prior_credit": "Davila attributes the conjecture to Theo-Conjecture. Gerald Chen gives a written refutation. The pinned Trureturing development gives a separate Lean refutation."
-      },
       "reading": {
         "en": {
           "statement": "For every finite, nonempty, connected, claw-free simple graph $G$, Davila conjectured\n$$\n\\operatorname{zdmg}(G)\\le 4\\,\\operatorname{dmg}(G).\n$$\nHere $\\operatorname{dmg}(G)$ is the ordinary one-cop damage number and $\\operatorname{zdmg}(G)$ is the one-zombie damage number.",
@@ -35,7 +23,43 @@
           "title": "达维拉的无爪图僵尸损伤数猜想",
           "value": "记录有限连通无爪图上的四倍损伤上界。Gerald Chen 给出了九顶点反例，Trureturing 另行形式化了一个反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The conjecture includes zero ordinary damage and the one-vertex graph. A universal starting vertex gives zero damage in both games. Initial coincidence adds a zero-score option against capture on coincidence. Infinite play is included in the score.",
+        "correspondence": {
+          "conclusion": "The one-zombie damage number is at most four times the ordinary one-cop damage number.",
+          "correspondence": "The strategy types record the starting choices and full playable histories. The play recursion scores precisely the evader’s eligible departures. Each parameter is the least natural bound some legal pursuer strategy guarantees against every legal evader strategy.",
+          "definitions": "Ordinary pursuer moves and both evaders’ moves are adjacency or a pass. At distinct positions the zombie must take an edge reducing the distance by exactly one, with any qualifying neighbor available. Both games count distinct vertices from which the evader completes a move after surviving the pursuer’s turn.",
+          "hypotheses": "The vertex type is finite and inhabited, the graph is simple and connected, and every triple of distinct neighbors of a center contains an adjacent pair.",
+          "reviewer": "site-review-YQT28G8iik6Db1W2Vs9GcKZaJ0P5DfWBu88RrC1BZtQ",
+          "scope": "The registered proposition is Davila’s Conjecture 22. The English manuscript and exact Lean target provide the review coordinates. The English and Simplified Chinese site readings share the same immutable published revision.",
+          "source_statement": "Randy Davila’s The Zombie Damage Number of a Graph, arXiv:2607.16382v1, states the bound in Section 7, Conjecture 22. Section 2 and Definition 1 supply the graph and game conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib. Davila is the original source, Chen’s Theorem 5 and appendix give the written refutation, and the pinned Trureturing theorem supplies the separate formal witness. The latter two are evidence for the negation.",
+        "domains": "All finite nonempty connected claw-free simple graphs, with any finite vertex set representable by a finite ordinal in the target’s universe. Each game has one pursuer and one evader, and the score and guaranteed bound are natural numbers.",
+        "evidence": {
+          "audit_sha256": "1b85701ee34c58e14df66e236cfad3a37e8f67e262dae2e58bfc3cf40e502e70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "708d8afcc598a7ddd8d0c460b56f0c3d8e881fc081cf4a1d7cedf7959073cd43"
+        },
+        "nonvacuity": "A nonempty graph supplies an initial vertex. The ordinary move relation always permits a pass, connectedness supplies a shortest-path step at distinct zombie positions, and the evader can always pass when given a turn. Every score is bounded by the vertex count.",
+        "preparer": "site-publication-25b750d8e2a226c543128fe8d5c41b0cb44336f5",
+        "reviewer": "site-review-YQT28G8iik6Db1W2Vs9GcKZaJ0P5DfWBu88RrC1BZtQ",
+        "source_sha256": "2edbb270bcc2cc5455f04c1012b271992809918a5981e6cb8bc70bdbfc73328b",
+        "target_digest": "906a673cd6e8d3d32ae9adc8e5fa195680c7d87d06df2875b8ea32d8f0b8fdf5"
+      },
+      "source": {
+        "authors": [
+          "Randy Davila"
+        ],
+        "locator": "Section 7, Conjecture 22, page 13",
+        "path": "README.md",
+        "prior_credit": "Davila attributes the conjecture to Theo-Conjecture. Gerald Chen gives a written refutation. The pinned Trureturing development gives a separate Lean refutation.",
+        "revision": "25b750d8e2a226c543128fe8d5c41b0cb44336f5",
+        "sha256": "2edbb270bcc2cc5455f04c1012b271992809918a5981e6cb8bc70bdbfc73328b"
+      },
+      "state": "ready",
+      "target_digest": "906a673cd6e8d3d32ae9adc8e5fa195680c7d87d06df2875b8ea32d8f0b8fdf5"
     }
   }
 }

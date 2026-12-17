@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton is in scope and both games score zero there. Davila’s Proposition 3 and its ordinary-game counterpart give zero in both games on graphs with a universal vertex, covering the zero-damage case excluded by the ratio’s denominator.",
+      "clause": "graph-domain-and-bound",
+      "conclusion": "The natural-number inequality is inclusive, with zombie damage on the left and four times ordinary damage on the right.",
+      "definitions": "Three distinct adjacent-to-center vertices would form an induced claw exactly when all three pairwise adjacencies fail. SimpleGraph excludes loops, so the center already differs from its neighbors.",
+      "dependencies": "Simple graphs, finite types, and connectedness use Mathlib. The frozen target defines claw-freeness and both parameters.",
+      "hypotheses": "Finite, nonempty, connected, simple and claw-free, with no positive-damage or lower-order assumption.",
+      "nonvacuity": "The domain includes every nonempty complete graph and includes both refuting witnesses. Each witness violates the bound on a connected claw-free graph.",
+      "quantifiers": "The claim ranges over every finite nonempty vertex type and every connected simple graph on it, with claw-freeness as a hypothesis. Relabeling by a finite ordinal preserves adjacency, distances, legal plays, and damaged cardinalities, so the fixed universe covers every finite graph up to isomorphism.",
+      "scope_and_credit": "Davila’s Conjecture 22 is the source claim. Chen’s Theorem 5 and the pinned Trureturing theorem independently refute that universal inequality on distinct graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At coincidence the zombie rule yields immediate capture and the ordinary cop can pass to capture. A cop strategy can choose that capture at every coincidence without increasing damage or changing its choices before coincidence. Chen specifies different initial vertices. The extra coincident start under the frozen rules therefore has no effect on the value and supplies a playable singleton convention.",
+      "clause": "legal-moves-and-strategies",
+      "conclusion": "The play recursion takes the pursuer’s move first and gives the evader a turn exactly when that move misses.",
+      "definitions": "The legal-move subtypes permit ordinary passes and edge moves for either role. At distinct vertices the zombie has exactly the adjacent destinations whose distance to the evader is one less. Consecutive round starts recover both moves of each completed round.",
+      "dependencies": "The zombie rule uses Mathlib graph distance and shortest walks. The submitted proof uses the corresponding frozen strategies and play.",
+      "hypotheses": "Connectedness gives a shortest walk from the zombie to the evader. At distinct positions its initial edge exists and satisfies the geodesic rule.",
+      "nonvacuity": "The legal choices are total. Ordinary and evader passes and the zombie rule’s totality also extend strategies to histories that never arise.",
+      "quantifiers": "The pursuer chooses a start, the evader’s start can depend on it, and each strategy can depend on previous round starts and the current position. The evader also sees the pursuer’s current destination.",
+      "scope_and_credit": "Davila’s Section 2 fixes the move order and Definition 1 gives the zombie rule. Chen’s refuting survivor starts at a distinct vertex, as does the survivor in the pinned formal witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A successful pass damages the current vertex. Repeated departures from it score once. Capture prevents damage in that round and all later rounds. Earlier damage persists when the play ends.",
+      "clause": "damage-and-capture",
+      "conclusion": "The payoff is the number of distinct damaged departure vertices across the whole play.",
+      "definitions": "A play step is terminal if the pursuer lands on the evader. Two successive live states witness an evader move and the score records the evader’s vertex in the earlier state. A finite set deduplicates all such departures.",
+      "dependencies": "Lean’s option type represents termination, and Mathlib’s finite vertex set represents the distinct damaged vertices.",
+      "hypotheses": "The evader’s destination is supplied by a legal edge-or-pass move after a noncapturing pursuer move.",
+      "nonvacuity": "A survivor that can move indefinitely can damage every vertex it leaves, as on the pinned witness. The score stays bounded by the number of vertices even for infinite plays.",
+      "quantifiers": "A vertex is counted if some natural round index witnesses a completed evader move from it. The index ranges over every round, with no time bound on infinite plays.",
+      "scope_and_credit": "Davila defines damage through a survived pursuer turn and a legal evader departure. This is the objective used by Chen’s trace and by the pinned cycle strategy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold zero is admissible, and the vertex count is always an attainable upper bound. A strategy can condition its later choices on the full play history.",
+      "clause": "least-uniform-bound",
+      "conclusion": "The two parameters are minimum guaranteed damage values for deterministic perfect-information play.",
+      "definitions": "CanBound packages the existence and universal quantifiers, and Nat.find chooses the least attainable uniform bound. The games share the score and differ in the pursuer move rule.",
+      "dependencies": "The construction uses Nat.find and the finite-set cardinality bound. The selected graph and witnesses play no role in the definition of the value.",
+      "hypotheses": "A nonempty vertex type supplies a starting vertex. A total pursuer rule supplies legal decisions, and finiteness bounds all damaged sets.",
+      "nonvacuity": "A witness at the vertex count exists for either rule. The counterexamples have a single ordinary strategy giving the upper bound against every robber, and legal survivor play meeting the lower bound for every zombie strategy.",
+      "quantifiers": "For each natural threshold the target requires one legal pursuer strategy whose score bound holds against every legal evader strategy. The minimum ranges over all natural thresholds.",
+      "scope_and_credit": "Davila’s minimization and maximization govern the target values. Chen’s graph gives nine greater than eight. The pinned Trureturing graph gives fifteen greater than four times an ordinary upper bound of three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "708d8afcc598a7ddd8d0c460b56f0c3d8e881fc081cf4a1d7cedf7959073cd43",
+  "repository": "lean4human/L4H-20261217-194451-4682-DavilaClawFreeZombieDamageConjecture",
+  "reviewer_operation": "site-review-YQT28G8iik6Db1W2Vs9GcKZaJ0P5DfWBu88RrC1BZtQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Davila’s Section 2 and Definition 1, together with Section 7 Conjecture 22, fix the full domain, move rules, payoff, and factor four. The English statement and definitions match the published English fields, and the Simplified Chinese fields carry the same mathematics and reference roles on revision one. The target digest matches the file’s SHA-256. The reference roles distinguish Davila’s conjecture, Chen’s written refutation, and the pinned Trureturing formal refutation. Chen’s Theorem 5 gives a connected claw-free graph on nine vertices and ten edges with zombie damage nine and ordinary damage at most two. The appendix reports ordinary damage two, and an independent finite game calculation under the frozen rules gives the same two values. The pinned Lean theorem uses a fifteen-vertex cycle with six specified vertices completed to a clique. Its zombie damage is fifteen and its ordinary damage is at most three, which gives fifteen greater than twelve. Independent question in the original paper. Problem 23 concerns finiteness and growth of the induced-star ratios. Chen’s Theorem 8 addresses it with a separate family having ordinary damage one and an unbounded zombie lower bound. Conjecture 21 is a separate chordal-graph claim. Its Lean file supplies the shared game definitions used by the pinned Conjecture 22 proof.",
+  "source_digest": "2edbb270bcc2cc5455f04c1012b271992809918a5981e6cb8bc70bdbfc73328b",
+  "target_id": "proposition"
+}
